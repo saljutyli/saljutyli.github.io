@@ -3,7 +3,7 @@ import type { Locale } from '../../i18n/config'
 import type { Messages } from '../../i18n/messages'
 import type { Project } from '../../content/types'
 import type { SectionProps } from './types'
-import { site } from '../../content/site'
+import { useSite } from '../../content/context'
 import { assetUrl } from '../../lib/site'
 import { SocialIcon } from '../icons'
 import { Section, buttonOutline, buttonPrimary } from '../ui'
@@ -73,6 +73,7 @@ export function ProjectCard({ project: p, locale, t }: { project: Project; local
 }
 
 export function Projects({ locale, t, asPage }: SectionProps) {
+  const site = useSite()
   return (
     <Section asPage={asPage} id="projects" title={t.projects.title} subtitle={t.projects.subtitle}>
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

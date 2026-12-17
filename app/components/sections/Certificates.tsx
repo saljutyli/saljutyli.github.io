@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import type { SectionProps } from './types'
 import type { CertificateCategory } from '../../content/types'
-import { site } from '../../content/site'
+import { useSite } from '../../content/context'
 import { dirOf } from '../../i18n/config'
 import { assetUrl } from '../../lib/site'
 import { Section } from '../ui'
@@ -32,6 +32,7 @@ const viewerButton =
   'inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20'
 
 export function Certificates({ locale, t, asPage }: SectionProps) {
+  const site = useSite()
   const list = site.certificates
   const dialog = useRef<HTMLDialogElement>(null)
   const [current, setCurrent] = useState<number | null>(null)

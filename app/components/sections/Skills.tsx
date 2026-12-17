@@ -1,7 +1,7 @@
 import { Code2, Database, HeartHandshake, Server, ShieldCheck, Smartphone } from 'lucide-react'
 import type { SectionProps } from './types'
-import { site } from '../../content/site'
-import { assetUrl } from '../../lib/site'
+import { useSite } from '../../content/context'
+import { techIconUrl } from '../../lib/site'
 import { Card, Chip, Section } from '../ui'
 
 const GROUP_ICONS = {
@@ -14,6 +14,7 @@ const GROUP_ICONS = {
 } as const
 
 export function Skills({ locale, t, asPage }: SectionProps) {
+  const site = useSite()
   return (
     <Section asPage={asPage} id="skills" title={t.skills.title} subtitle={t.skills.subtitle}>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -33,7 +34,7 @@ export function Skills({ locale, t, asPage }: SectionProps) {
                       <li key={s.name}>
                         <Chip>
                           <img
-                            src={assetUrl(`icons/tech/${s.icon}`)}
+                            src={techIconUrl(s.icon)}
                             alt=""
                             width={20}
                             height={20}

@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { LOCALES } from '../i18n/config'
-import { site } from './site'
+import { seed as site } from './seed'
 import type { Localized } from './types'
 
 const publicFile = (path: string) => resolve(__dirname, '../../public', path)

@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['build', '.react-router', 'coverage']),
+  globalIgnores(['build', '.react-router', 'coverage', 'supabase/functions']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

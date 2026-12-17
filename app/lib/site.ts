@@ -14,7 +14,14 @@ export function absoluteUrl(path: string): string {
   return `${BASE_PATH}${clean}`
 }
 
-/** URL of a file in public/ (images, icons, CV files), respecting the base path. */
+/** URL of a file in public/ (images, icons, CV files), respecting the base path. Full https links are kept. */
 export function assetUrl(path: string): string {
+  // Full links (uploaded files) and local previews in the dashboard are used as they are.
+  if (/^(https:\/\/|blob:)/i.test(path)) return path
   return `${BASE_PATH}${path.replace(/^\/+/, '')}`
+}
+
+/** Logo of a technology: a bundled icon name ("react.svg") or an uploaded file. */
+export function techIconUrl(icon: string): string {
+  return icon.includes('/') ? assetUrl(icon) : assetUrl(`icons/tech/${icon}`)
 }

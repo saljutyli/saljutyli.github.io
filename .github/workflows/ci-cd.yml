@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Manual run, and (later) the dashboard's "Publish" button.
+  # Manual run, and the dashboard's "Publish" button (Supabase function "publish").
   workflow_dispatch:
 
 permissions:
@@ -50,6 +50,13 @@ jobs:
           # "" for https://<user>.github.io, "/<repo>" for a project site.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Repository variables (Settings → Secrets and variables → Actions → Variables).
+          # Both are public by design; database rules (RLS) protect the data.
+          # The site is built from the latest published version; the dashboard connects with these.
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build/client

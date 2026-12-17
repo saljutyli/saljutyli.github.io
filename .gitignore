@@ -22,6 +22,10 @@ secrets/
 supabase/.temp/
 supabase/.branches/
 
+# Content and files fetched from Supabase at build time (scripts/fetch-content.mjs)
+app/content/published.json
+public/media/
+
 # Logs
 *.log
 npm-debug.log*

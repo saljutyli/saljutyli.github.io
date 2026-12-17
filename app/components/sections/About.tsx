@@ -1,9 +1,10 @@
 import { GraduationCap, Languages, Mail, MapPin, Phone } from 'lucide-react'
 import type { SectionProps } from './types'
-import { site } from '../../content/site'
+import { useSite } from '../../content/context'
 import { Card, Section } from '../ui'
 
 export function About({ locale, t, asPage }: SectionProps) {
+  const site = useSite()
   const { profile, education, languages } = site
   const info = [
     { icon: MapPin, label: t.about.location, value: profile.location[locale] },

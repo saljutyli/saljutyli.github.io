@@ -5,15 +5,10 @@ import type { Locale } from '../../i18n/config'
 import type { Messages } from '../../i18n/messages'
 import { pagePath } from '../../i18n/pages'
 import type { TechSkill } from '../../content/types'
-import { site } from '../../content/site'
-import { assetUrl } from '../../lib/site'
+import { useSite } from '../../content/context'
+import { assetUrl, techIconUrl } from '../../lib/site'
 import { SocialIcon } from '../icons'
 import { buttonOutline, buttonPrimary } from '../ui'
-
-const techSkills: TechSkill[] = site.skills.flatMap((g) => (g.kind === 'tech' ? g.items : []))
-// Bigger ring gets the first logos, the smaller one the rest.
-const OUTER = techSkills.slice(0, 7)
-const INNER = techSkills.slice(7)
 
 /** A ring of tech logos that turns slowly; the logos stay upright. */
 function LogoRing({
@@ -52,7 +47,7 @@ function LogoRing({
               title={s.name}
             >
               <img
-                src={assetUrl(`icons/tech/${s.icon}`)}
+                src={techIconUrl(s.icon)}
                 alt=""
                 width={24}
                 height={24}
@@ -67,7 +62,12 @@ function LogoRing({
 }
 
 export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
+  const site = useSite()
   const { profile, social, stats } = site
+  const techSkills: TechSkill[] = site.skills.flatMap((g) => (g.kind === 'tech' ? g.items : []))
+  // The bigger ring gets the first logos, the smaller one the rest.
+  const outer = techSkills.slice(0, 7)
+  const inner = techSkills.slice(7)
   const [gpa, courses] = stats
 
   return (
@@ -142,8 +142,8 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
               className="absolute inset-[19%] rounded-full border-2 border-accent/60 shadow-[0_0_40px_rgb(59_130_246/0.35)]"
             />
 
-            <LogoRing skills={OUTER} radius={46} duration="70s" />
-            <LogoRing skills={INNER} radius={31} duration="50s" reverse />
+            <LogoRing skills={outer} radius={46} duration="70s" />
+            <LogoRing skills={inner} radius={31} duration="50s" reverse />
 
             <img
               src={assetUrl(profile.avatar)}

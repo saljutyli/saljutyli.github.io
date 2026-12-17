@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router build && node scripts/postbuild.mjs",
+    "build": "node scripts/fetch-content.mjs && react-router build && node scripts/postbuild.mjs",
     "preview": "node scripts/serve.mjs",
     "typecheck": "react-router typegen && tsc",
     "lint": "eslint .",
@@ -23,6 +23,7 @@
     "@fontsource/poppins": "^5.2.7",
     "@fontsource/tajawal": "^5.2.7",
     "@react-router/node": "~7.18.8",
+    "@supabase/supabase-js": "^2.120.1",
     "isbot": "^5.2.6",
     "lucide-react": "^1.94.0",
     "react": "^19.2.8",

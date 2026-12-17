@@ -1,10 +1,11 @@
 import { ArrowUp } from 'lucide-react'
 import type { Locale } from '../i18n/config'
 import type { Messages } from '../i18n/messages'
-import { site } from '../content/site'
+import { useSite } from '../content/context'
 import { SocialIcon } from './icons'
 
 export function SiteFooter({ locale, t }: { locale: Locale; t: Messages }) {
+  const site = useSite()
   return (
     <footer className="border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-10 text-center md:flex-row md:justify-between md:text-start">

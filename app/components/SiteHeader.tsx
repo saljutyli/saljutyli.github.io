@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react'
 import type { Locale } from '../i18n/config'
 import type { Messages } from '../i18n/messages'
 import { PAGES, pagePath } from '../i18n/pages'
-import { site } from '../content/site'
+import { useSite } from '../content/context'
 import { CvMenu } from './CvMenu'
 import { LanguageSwitch } from './LanguageSwitch'
 import { ThemeToggle } from './ThemeToggle'
@@ -15,6 +15,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
   }`
 
 export function SiteHeader({ locale, t }: { locale: Locale; t: Messages }) {
+  const site = useSite()
   const [open, setOpen] = useState(false)
   // Close the mobile menu with Escape.
   useEffect(() => {

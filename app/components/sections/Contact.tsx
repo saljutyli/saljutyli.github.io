@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Send } from 'lucide-react'
 import type { SectionProps } from './types'
-import { site } from '../../content/site'
+import { useSite } from '../../content/context'
 import { buildMailto } from '../../lib/mailto'
 import { SocialIcon } from '../icons'
 import { SOCIAL_COLORS } from '../social-colors'
@@ -11,6 +11,7 @@ const field =
   'mt-2 w-full rounded-xl border border-border bg-surface-2 px-4 py-3 text-fg placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none'
 
 export function Contact({ t, asPage }: SectionProps) {
+  const site = useSite()
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: e.target.value }))

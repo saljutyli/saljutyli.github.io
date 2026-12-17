@@ -1,9 +1,10 @@
 import { Briefcase, MapPin } from 'lucide-react'
 import type { SectionProps } from './types'
-import { site } from '../../content/site'
+import { useSite } from '../../content/context'
 import { Section } from '../ui'
 
 export function Experience({ locale, t, asPage }: SectionProps) {
+  const site = useSite()
   return (
     <Section asPage={asPage} id="experience" title={t.experience.title} subtitle={t.experience.subtitle}>
       <ol className="relative space-y-8 border-s-2 border-border ps-8">

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronDown, Download, FileText } from 'lucide-react'
 import { LOCALES, otherLocale, type Locale } from '../i18n/config'
 import type { Messages } from '../i18n/messages'
-import { site } from '../content/site'
+import { useSite } from '../content/context'
 import { assetUrl } from '../lib/site'
 
 /**
@@ -21,6 +21,7 @@ export function CvMenu({
   /** Which edge of the button the list lines up with. */
   align?: 'start' | 'end'
 }) {
+  const site = useSite()
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const root = useRef<HTMLDivElement>(null)

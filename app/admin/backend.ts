@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { seed } from '../content/seed'
 import type { SiteContent } from '../content/types'
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../lib/supabase-config'
 
 export interface VersionInfo {
   id: number
@@ -27,10 +28,10 @@ export interface Backend {
   upload(file: Blob, folder: string, extension: string): Promise<string>
 }
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || SUPABASE_URL
+const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || SUPABASE_PUBLISHABLE_KEY
 
-/** True when the site was built with the Supabase settings. */
+/** True when the Supabase settings are known (app/lib/supabase-config.ts). */
 export const isConfigured = Boolean(url && key)
 
 let client: SupabaseClient | null = null

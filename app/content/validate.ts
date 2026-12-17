@@ -149,7 +149,8 @@ export function validateContent(value: unknown): Validation {
 
   c.list(value, 'projects', 'projects', (pr, p) => {
     for (const k of ['title', 'subtitle', 'summary']) c.localized(pr, k, p)
-    if (!Array.isArray(pr.tags) || pr.tags.some((t) => typeof t !== 'string')) c.add(`${p}.tags`, 'قائمة كلمات مطلوبة')
+    if (!Array.isArray(pr.tags) || pr.tags.some((t) => typeof t !== 'string'))
+      c.add(`${p}.tags`, 'قائمة كلمات مطلوبة')
     c.asset(pr, 'image', p, false)
     c.link(pr, 'liveUrl', p, false)
     c.link(pr, 'repoUrl', p, false)
@@ -171,11 +172,14 @@ export function validateContent(value: unknown): Validation {
 
   c.list(value, 'certificates', 'certificates', (ce, p) => {
     for (const k of ['title', 'issuer', 'date']) c.localized(ce, k, p)
-    if (ce.hours !== undefined && (typeof ce.hours !== 'number' || ce.hours < 0)) c.add(`${p}.hours`, 'رقم غير صالح')
+    if (ce.hours !== undefined && (typeof ce.hours !== 'number' || ce.hours < 0))
+      c.add(`${p}.hours`, 'رقم غير صالح')
     if (!CATEGORIES.includes(String(ce.category))) c.add(`${p}.category`, 'التصنيف غير معروف')
     c.asset(ce, 'image', p, false)
     c.asset(ce, 'thumb', p, false)
   })
 
-  return c.errors.length ? { ok: false, errors: c.errors } : { ok: true, content: value as unknown as SiteContent }
+  return c.errors.length
+    ? { ok: false, errors: c.errors }
+    : { ok: true, content: value as unknown as SiteContent }
 }

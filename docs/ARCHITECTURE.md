@@ -79,6 +79,11 @@ unavailable or paused. Only the dashboard and the contact form need Supabase.
 | --------------------------------------------- | ----- | ----------------------------------------------------------------- |
 | `BASE_PATH`                                   | build | `/` for `https://<user>.github.io`, `/<repo>/` for a project site |
 | `VITE_SITE_URL`                               | build | Full public URL for canonical and `hreflang` tags                 |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | build | Public Supabase settings (later step)                             |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | build | Optional: override the public Supabase settings                   |
+| `SKIP_SUPABASE=1`                             | build | Build from `app/content/seed.ts` without contacting Supabase      |
+
+The project's public Supabase URL and publishable key live in
+`app/lib/supabase-config.ts`. They are safe in source code: the publishable key
+only allows what the database rules allow. Secret keys never go in the repository.
 
 See `.env.example`.

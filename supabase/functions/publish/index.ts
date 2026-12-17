@@ -7,8 +7,8 @@
 //
 // Secrets (Supabase → Edge Functions → Secrets), never in the site code:
 //   GITHUB_TOKEN  fine-grained token for this repository only, "Actions: Read and write"
-//   GITHUB_REPO   e.g. saljutyli/saljutyli.github.io
-// Optional: GITHUB_WORKFLOW (default ci-cd.yml), GITHUB_REF (default main),
+// Optional: GITHUB_REPO (default saljutyli/saljutyli.github.io),
+//           GITHUB_WORKFLOW (default ci-cd.yml), GITHUB_REF (default main),
 //           ALLOWED_ORIGIN (default https://saljutyli.github.io).
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
@@ -37,7 +37,8 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'method not allowed' }, 405)
 
   const url = Deno.env.get('SUPABASE_URL')
-  const key = Deno.env.get('SUPABASE_ANON_KEY') ?? req.headers.get('apikey')
+  // The public key the dashboard sent (publishable key), else the project's anon key.
+  const key = req.headers.get('apikey') || Deno.env.get('SUPABASE_ANON_KEY')
   if (!url || !key) return json({ error: 'server is not configured' }, 500)
 
   // Acts as the signed-in user, so database rules (RLS) apply to every query.
@@ -56,8 +57,8 @@ Deno.serve(async (req) => {
   if (error) return json({ error: error.message }, 400)
 
   const token = Deno.env.get('GITHUB_TOKEN')
-  const repo = Deno.env.get('GITHUB_REPO')
-  if (!token || !repo) return json({ version, deployed: false, error: 'GitHub is not connected yet' }, 200)
+  const repo = Deno.env.get('GITHUB_REPO') || 'saljutyli/saljutyli.github.io'
+  if (!token) return json({ version, deployed: false, error: 'GitHub is not connected yet' }, 200)
 
   const workflow = Deno.env.get('GITHUB_WORKFLOW') ?? 'ci-cd.yml'
   const ref = Deno.env.get('GITHUB_REF') ?? 'main'

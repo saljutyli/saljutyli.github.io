@@ -50,13 +50,8 @@ jobs:
           # "" for https://<user>.github.io, "/<repo>" for a project site.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}
-          # Repository variables (Settings → Secrets and variables → Actions → Variables).
-          # Both are public by design; database rules (RLS) protect the data.
-          # The site is built from the latest published version; the dashboard connects with these.
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
-          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          # The Supabase settings are in app/lib/supabase-config.ts (public by design).
+          # The site is built from the latest version published from the dashboard.
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build/client

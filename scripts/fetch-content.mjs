@@ -3,19 +3,26 @@
 // Uploaded images and files are copied into public/media/, so the live site never
 // loads anything from Supabase (it keeps working even if Supabase is paused).
 //
-// Without SUPABASE_URL / SUPABASE_ANON_KEY (local work), or before the first publish,
-// the starting content in app/content/seed.ts is used.
+// Supabase settings come from app/lib/supabase-config.ts (public by design);
+// SUPABASE_URL / SUPABASE_ANON_KEY override them. Before the first publish, or with
+// SKIP_SUPABASE=1, the starting content in app/content/seed.ts is used.
 import { createHash } from 'node:crypto'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { extname, join } from 'node:path'
 import { validateContent } from '../app/content/validate.ts'
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../app/lib/supabase-config.ts'
 
 const OUT = 'app/content/published.json'
 const MEDIA_DIR = 'public/media'
 const EXTENSIONS = new Set(['.webp', '.png', '.jpg', '.jpeg', '.pdf'])
 
-const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '')
-const key = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || ''
+const skip = process.env.SKIP_SUPABASE === '1'
+const url = skip
+  ? ''
+  : (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || SUPABASE_URL).replace(/\/+$/, '')
+const key = skip
+  ? ''
+  : process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || SUPABASE_PUBLISHABLE_KEY
 
 // Never build from a stale copy.
 await rm(OUT, { force: true })

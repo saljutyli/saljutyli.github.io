@@ -46,13 +46,7 @@ function LogoRing({
               style={style}
               title={s.name}
             >
-              <img
-                src={techIconUrl(s.icon)}
-                alt=""
-                width={24}
-                height={24}
-                className="size-5 sm:size-6"
-              />
+              <img src={techIconUrl(s.icon)} alt="" width={24} height={24} className="size-5 sm:size-6" />
             </div>
           </div>
         )

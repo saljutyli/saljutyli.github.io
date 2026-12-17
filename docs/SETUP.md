@@ -10,13 +10,16 @@
 | تشغيل ملف قاعدة البيانات `supabase/setup.sql`                                     | ✅     |
 | رفع دالة النشر `publish` (Edge Function) وإيقاف **Verify JWT with legacy secret** | ✅     |
 | عنوان المشروع والمفتاح العام في `app/lib/supabase-config.ts`                      | ✅     |
+| حساب المدير، وإقفال التسجيل الجديد                                                | ✅     |
+| مفتاح `GITHUB_TOKEN` في Supabase، وزر «نشر» يحدّث الموقع                           | ✅     |
 
-## الخطوات الباقية
+## إذا احتجت تعيد خطوة
 
 ### 1. حساب المدير (أنت تسويه)
 
 1. افتح Supabase ← **Authentication** ← **Users** ← **Add user** ← **Create new user**.
 2. اكتب إيميلك وكلمة سر قوية **بنفسك**، وخل **Auto Confirm User** عليه صح.
+   حوّل الكيبورد للإنجليزي، واكتب كلمة السر في Notepad أول عشان تشوفها، ثم انسخها والصقها.
 3. في **SQL Editor** شغّل هذا السطر. يخلي كل الحسابات الموجودة مدراء، فشغله وحسابك هو الحساب الوحيد:
 
    ```sql
@@ -31,6 +34,7 @@
 2. **Repository access**: اختر **Only select repositories** ← `saljutyli.github.io` بس.
 3. **Permissions** ← **Actions**: اختر **Read and write**. لا تعطيه أي صلاحية ثانية.
 4. انسخ المفتاح (token). **لا ترسله لأحد، ولا تحطه في الكود.**
+   سوّ هذي الخطوة في متصفحك العادي (Chrome)، والصق المفتاح في Notepad أول وتأكد إنه يبدأ بـ `github_pat_`.
 5. في Supabase: **Edge Functions** ← **Secrets** ← أضف:
    - Name: `GITHUB_TOKEN`
    - Value: المفتاح اللي نسخته

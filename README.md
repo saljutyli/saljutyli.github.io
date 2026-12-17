@@ -57,6 +57,7 @@ scripts/            Build helpers
 ## Docs
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Setup guide (Arabic): dashboard and Supabase](docs/SETUP.md)
 - [Decisions](docs/DECISIONS.md)
 
 ## Secrets

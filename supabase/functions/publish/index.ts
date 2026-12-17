@@ -56,22 +56,30 @@ Deno.serve(async (req) => {
   const { data: version, error } = await supabase.rpc('publish_draft', { p_note: note })
   if (error) return json({ error: error.message }, 400)
 
-  const token = Deno.env.get('GITHUB_TOKEN')
+  // Keep only the characters a GitHub token can contain: a pasted value can carry
+  // spaces, line breaks or invisible direction marks, which would break the request.
+  const token = (Deno.env.get('GITHUB_TOKEN') ?? '').replace(/[^\x21-\x7E]/g, '')
   const repo = Deno.env.get('GITHUB_REPO') || 'saljutyli/saljutyli.github.io'
   if (!token) return json({ version, deployed: false, error: 'GitHub is not connected yet' }, 200)
 
   const workflow = Deno.env.get('GITHUB_WORKFLOW') ?? 'ci-cd.yml'
   const ref = Deno.env.get('GITHUB_REF') ?? 'main'
-  const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'portfolio-publish',
-    },
-    body: JSON.stringify({ ref }),
-  })
+  let res: Response
+  try {
+    res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'portfolio-publish',
+      },
+      body: JSON.stringify({ ref }),
+    })
+  } catch (e) {
+    const reason = e instanceof Error ? e.message : String(e)
+    return json({ version, deployed: false, error: `could not reach GitHub: ${reason}` }, 200)
+  }
   if (!res.ok) return json({ version, deployed: false, error: `GitHub answered ${res.status}` }, 200)
 
   return json({ version, deployed: true })

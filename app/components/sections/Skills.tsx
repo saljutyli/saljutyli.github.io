@@ -1,6 +1,5 @@
 import { Code2, Database, HeartHandshake, Server, ShieldCheck, Smartphone } from 'lucide-react'
-import type { Locale } from '../../i18n/config'
-import type { Messages } from '../../i18n/messages'
+import type { SectionProps } from './types'
 import { site } from '../../content/site'
 import { assetUrl } from '../../lib/site'
 import { Card, Chip, Section } from '../ui'
@@ -14,9 +13,9 @@ const GROUP_ICONS = {
   soft: HeartHandshake,
 } as const
 
-export function Skills({ locale, t }: { locale: Locale; t: Messages }) {
+export function Skills({ locale, t, asPage }: SectionProps) {
   return (
-    <Section id="skills" title={t.skills.title} subtitle={t.skills.subtitle} className="bg-surface-2/50">
+    <Section asPage={asPage} id="skills" title={t.skills.title} subtitle={t.skills.subtitle}>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {site.skills.map((group) => {
           const Icon = GROUP_ICONS[group.id as keyof typeof GROUP_ICONS] ?? Code2

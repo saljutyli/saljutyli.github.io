@@ -29,7 +29,7 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Messages }) {
         </ul>
         <div className="flex flex-col items-center gap-3 md:items-end">
           <a
-            href="#home"
+            href="#main"
             className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-muted transition hover:border-accent hover:text-accent"
           >
             {t.footer.backToTop}

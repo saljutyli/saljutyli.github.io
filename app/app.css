@@ -70,17 +70,20 @@ body {
 }
 
 /* The avatar floats up and down slowly. */
-@keyframes hero-float {
-  0%,
-  100% {
-    translate: -50% 0;
-  }
-  50% {
-    translate: -50% -10px;
+/* Tech logos on rings around the hero avatar. The ring turns slowly and each
+   logo turns back the same amount, so the logos stay upright. */
+@keyframes orbit {
+  to {
+    rotate: 360deg;
   }
 }
-.hero-float {
-  animation: hero-float 5s ease-in-out infinite;
+.orbit {
+  animation: orbit var(--orbit-duration, 60s) linear infinite;
+  animation-direction: var(--orbit-direction, normal);
+}
+.orbit-upright {
+  animation: orbit var(--orbit-duration, 60s) linear infinite;
+  animation-direction: var(--orbit-upright-direction, reverse);
 }
 
 :focus-visible {
@@ -97,5 +100,10 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  /* A very short endless spin would flicker: keep the rings still instead. */
+  .orbit,
+  .orbit-upright {
+    animation: none !important;
   }
 }

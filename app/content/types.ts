@@ -77,8 +77,10 @@ export interface Certificate {
   date: Localized
   hours?: number
   category: CertificateCategory
-  /** Image with the national ID hidden, path under public/. Added later. */
+  /** Full-size image with the national ID hidden, path under public/. */
   image?: string
+  /** Small version of the image, for the card. */
+  thumb?: string
 }
 
 export interface Project {

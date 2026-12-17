@@ -1,10 +1,9 @@
 import { GraduationCap, Languages, Mail, MapPin, Phone } from 'lucide-react'
-import type { Locale } from '../../i18n/config'
-import type { Messages } from '../../i18n/messages'
+import type { SectionProps } from './types'
 import { site } from '../../content/site'
 import { Card, Section } from '../ui'
 
-export function About({ locale, t }: { locale: Locale; t: Messages }) {
+export function About({ locale, t, asPage }: SectionProps) {
   const { profile, education, languages } = site
   const info = [
     { icon: MapPin, label: t.about.location, value: profile.location[locale] },
@@ -19,7 +18,7 @@ export function About({ locale, t }: { locale: Locale; t: Messages }) {
   ]
 
   return (
-    <Section id="about" title={t.about.title}>
+    <Section asPage={asPage} id="about" title={t.about.title}>
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card className="space-y-4 leading-8 text-muted">
           {profile.about.map((p, i) => (

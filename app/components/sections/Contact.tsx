@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Send } from 'lucide-react'
-import type { Locale } from '../../i18n/config'
-import type { Messages } from '../../i18n/messages'
+import type { SectionProps } from './types'
 import { site } from '../../content/site'
 import { buildMailto } from '../../lib/mailto'
 import { SocialIcon } from '../icons'
@@ -11,7 +10,7 @@ import { Card, Section, buttonPrimary } from '../ui'
 const field =
   'mt-2 w-full rounded-xl border border-border bg-surface-2 px-4 py-3 text-fg placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none'
 
-export function Contact({ t }: { locale: Locale; t: Messages }) {
+export function Contact({ t, asPage }: SectionProps) {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -22,7 +21,7 @@ export function Contact({ t }: { locale: Locale; t: Messages }) {
   }
 
   return (
-    <Section id="contact" title={t.contact.title} subtitle={t.contact.subtitle} className="bg-surface-2/50">
+    <Section asPage={asPage} id="contact" title={t.contact.title} subtitle={t.contact.subtitle}>
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card>
           <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">

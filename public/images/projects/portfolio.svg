@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Portfolio: bilingual personal website</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#020617"/>
+      <stop offset="0.55" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <radialGradient id="disc" cx="0.5" cy="0.35" r="0.65">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#ffffff" opacity="0.08"/>
+    </pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+    <filter id="shadow" x="-80%" y="-80%" width="260%" height="280%">
+      <feDropShadow dx="0" dy="28" stdDeviation="30" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <clipPath id="window">
+      <rect width="940" height="660" rx="28"/>
+    </clipPath>
+    <clipPath id="screen">
+      <rect x="14" y="14" width="272" height="572" rx="32"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#dots)"/>
+  <circle cx="1240" cy="190" r="300" fill="#3b82f6" opacity="0.4" filter="url(#blur)"/>
+  <circle cx="260" cy="880" r="260" fill="#06b6d4" opacity="0.22" filter="url(#blur)"/>
+
+  <!-- Desktop browser, dark theme -->
+  <g transform="translate(150 140)" filter="url(#shadow)">
+    <g clip-path="url(#window)">
+      <rect width="940" height="660" fill="#0b1222"/>
+      <rect width="940" height="64" fill="#1e293b"/>
+      <circle cx="40" cy="32" r="8" fill="#ef4444"/>
+      <circle cx="68" cy="32" r="8" fill="#f59e0b"/>
+      <circle cx="96" cy="32" r="8" fill="#22c55e"/>
+      <rect x="150" y="18" width="540" height="28" rx="14" fill="#0b1222"/>
+      <path d="M172 27 a6 6 0 0 1 12 0 v4 h-12 z" fill="none" stroke="#64748b" stroke-width="2.5"/>
+      <rect x="169" y="30" width="18" height="11" rx="2" fill="#64748b"/>
+      <text x="198" y="39" font-size="16" fill="#94a3b8">saljutyli.github.io</text>
+
+      <!-- Page header -->
+      <rect x="40" y="96" width="110" height="18" rx="9" fill="#e2e8f0"/>
+      <circle cx="160" cy="108" r="5" fill="#3b82f6"/>
+      <rect x="470" y="100" width="50" height="10" rx="5" fill="#3b82f6"/>
+      <rect x="535" y="100" width="50" height="10" rx="5" fill="#475569"/>
+      <rect x="600" y="100" width="50" height="10" rx="5" fill="#475569"/>
+      <rect x="665" y="100" width="50" height="10" rx="5" fill="#475569"/>
+      <rect x="730" y="100" width="50" height="10" rx="5" fill="#475569"/>
+      <rect x="800" y="92" width="100" height="28" rx="8" fill="none" stroke="#3b82f6" stroke-width="2"/>
+      <rect x="0" y="140" width="940" height="1" fill="#1e293b"/>
+
+      <!-- Hero text -->
+      <rect x="40" y="196" width="120" height="14" rx="7" fill="#60a5fa"/>
+      <rect x="40" y="228" width="380" height="40" rx="12" fill="#f8fafc"/>
+      <rect x="40" y="280" width="290" height="40" rx="12" fill="#f8fafc"/>
+      <circle cx="350" cy="300" r="10" fill="#3b82f6"/>
+      <rect x="40" y="344" width="330" height="16" rx="8" fill="#60a5fa"/>
+      <rect x="40" y="380" width="400" height="12" rx="6" fill="#475569"/>
+      <rect x="40" y="402" width="360" height="12" rx="6" fill="#475569"/>
+      <rect x="40" y="424" width="380" height="12" rx="6" fill="#475569"/>
+      <rect x="40" y="464" width="170" height="50" rx="14" fill="#2563eb"/>
+      <rect x="226" y="464" width="150" height="50" rx="14" fill="none" stroke="#475569" stroke-width="2"/>
+      <rect x="40" y="540" width="40" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+      <rect x="92" y="540" width="40" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+      <rect x="144" y="540" width="40" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+      <rect x="196" y="540" width="40" height="40" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+
+      <!-- Avatar inside rings of tech logos -->
+      <g transform="translate(700 370)">
+        <circle r="200" fill="none" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="8 10"/>
+        <circle r="132" fill="url(#disc)"/>
+        <circle r="132" fill="none" stroke="#3b82f6" stroke-width="6" opacity="0.5" filter="url(#glow)"/>
+        <circle r="132" fill="none" stroke="#60a5fa" stroke-width="3"/>
+        <g>
+          <circle cx="0" cy="-200" r="24" fill="#ffffff"/><circle cx="0" cy="-200" r="11" fill="#e34f26"/>
+          <circle cx="156" cy="-125" r="24" fill="#ffffff"/><circle cx="156" cy="-125" r="11" fill="#1572b6"/>
+          <circle cx="195" cy="45" r="24" fill="#ffffff"/><circle cx="195" cy="45" r="11" fill="#f7df1e"/>
+          <circle cx="87" cy="180" r="24" fill="#ffffff"/><circle cx="87" cy="180" r="11" fill="#777bb4"/>
+          <circle cx="-87" cy="180" r="24" fill="#ffffff"/><circle cx="-87" cy="180" r="11" fill="#f89820"/>
+          <circle cx="-195" cy="45" r="24" fill="#ffffff"/><circle cx="-195" cy="45" r="11" fill="#00758f"/>
+          <circle cx="-156" cy="-125" r="24" fill="#ffffff"/><circle cx="-156" cy="-125" r="11" fill="#7952b3"/>
+        </g>
+        <!-- Simple waving doodle -->
+        <g stroke="#0f172a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="-30" y="70" width="24" height="46" rx="6" fill="#1e293b"/>
+          <rect x="6" y="70" width="24" height="46" rx="6" fill="#1e293b"/>
+          <path d="M-46 92 V20 Q-46 -12 -14 -12 H14 Q46 -12 46 20 V92 Z" fill="#2563eb"/>
+          <path d="M42 0 Q78 -20 74 -74" fill="none" stroke="#2563eb" stroke-width="22"/>
+          <path d="M42 0 Q78 -20 74 -74" fill="none" stroke="#0f172a" stroke-width="6" opacity="0"/>
+          <circle cx="74" cy="-82" r="13" fill="#ffffff"/>
+          <circle cx="0" cy="-58" r="50" fill="#ffffff"/>
+          <ellipse cx="-17" cy="-62" rx="6" ry="8" fill="#0f172a" stroke="none"/>
+          <ellipse cx="17" cy="-62" rx="6" ry="8" fill="#0f172a" stroke="none"/>
+          <path d="M-18 -38 Q0 -24 18 -38" fill="none" stroke-width="5"/>
+          <path d="M-14 30 L-24 40 L-14 50 M14 30 L24 40 L14 50" fill="none" stroke="#ffffff" stroke-width="5"/>
+        </g>
+      </g>
+    </g>
+    <rect width="940" height="660" rx="28" fill="none" stroke="#334155" stroke-width="2"/>
+  </g>
+
+  <!-- Phone, light theme, Arabic layout -->
+  <g transform="translate(1150 330) rotate(6 150 300)" filter="url(#shadow)">
+    <rect width="300" height="600" rx="44" fill="#0f172a"/>
+    <g clip-path="url(#screen)">
+      <rect x="14" y="14" width="272" height="572" fill="#f8fafc"/>
+      <rect x="110" y="26" width="80" height="18" rx="9" fill="#0f172a"/>
+      <rect x="196" y="66" width="70" height="12" rx="6" fill="#0f172a"/>
+      <rect x="34" y="62" width="24" height="4" rx="2" fill="#0f172a"/>
+      <rect x="34" y="70" width="24" height="4" rx="2" fill="#0f172a"/>
+      <rect x="34" y="78" width="24" height="4" rx="2" fill="#0f172a"/>
+      <circle cx="150" cy="180" r="66" fill="#dbeafe"/>
+      <circle cx="150" cy="180" r="66" fill="none" stroke="#3b82f6" stroke-width="3"/>
+      <path d="M118 232 V200 Q118 186 132 186 H168 Q182 186 182 200 V232 Z" fill="#2563eb" stroke="#0f172a" stroke-width="4"/>
+      <circle cx="150" cy="158" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+      <circle cx="141" cy="156" r="3.5" fill="#0f172a"/>
+      <circle cx="159" cy="156" r="3.5" fill="#0f172a"/>
+      <path d="M141 167 Q150 174 159 167" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+      <rect x="60" y="276" width="206" height="22" rx="8" fill="#0f172a"/>
+      <rect x="96" y="308" width="170" height="22" rx="8" fill="#0f172a"/>
+      <rect x="106" y="344" width="160" height="12" rx="6" fill="#2563eb"/>
+      <rect x="46" y="372" width="220" height="9" rx="4.5" fill="#94a3b8"/>
+      <rect x="66" y="390" width="200" height="9" rx="4.5" fill="#94a3b8"/>
+      <rect x="46" y="422" width="220" height="44" rx="14" fill="#2563eb"/>
+      <rect x="46" y="484" width="104" height="72" rx="14" fill="#e2e8f0"/>
+      <rect x="162" y="484" width="104" height="72" rx="14" fill="#e2e8f0"/>
+    </g>
+  </g>
+
+  <!-- Language switch -->
+  <g transform="translate(1110 150)" filter="url(#shadow)">
+    <rect width="220" height="72" rx="36" fill="#ffffff"/>
+    <rect x="8" y="8" width="100" height="56" rx="28" fill="#2563eb"/>
+    <text x="58" y="47" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">ع</text>
+    <text x="164" y="45" text-anchor="middle" font-size="24" font-weight="700" fill="#1e293b">EN</text>
+  </g>
+
+  <!-- Dark / light toggle -->
+  <g transform="translate(1490 250)" filter="url(#shadow)">
+    <circle r="50" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <path d="M8 -26 A27 27 0 1 0 26 8 A21 21 0 0 1 8 -26 Z" fill="#facc15"/>
+  </g>
+
+  <!-- Deployed badge -->
+  <g transform="translate(150 850)" filter="url(#shadow)">
+    <rect width="330" height="76" rx="22" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+    <circle cx="40" cy="38" r="20" fill="#22c55e"/>
+    <path d="M31 38 L37 44 L49 31" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="74" y="46" font-size="23" font-weight="600" fill="#e2e8f0">Live on GitHub Pages</text>
+  </g>
+</svg>

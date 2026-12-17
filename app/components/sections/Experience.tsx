@@ -1,17 +1,11 @@
 import { Briefcase, MapPin } from 'lucide-react'
-import type { Locale } from '../../i18n/config'
-import type { Messages } from '../../i18n/messages'
+import type { SectionProps } from './types'
 import { site } from '../../content/site'
 import { Section } from '../ui'
 
-export function Experience({ locale, t }: { locale: Locale; t: Messages }) {
+export function Experience({ locale, t, asPage }: SectionProps) {
   return (
-    <Section
-      id="experience"
-      title={t.experience.title}
-      subtitle={t.experience.subtitle}
-      className="bg-surface-2/50"
-    >
+    <Section asPage={asPage} id="experience" title={t.experience.title} subtitle={t.experience.subtitle}>
       <ol className="relative space-y-8 border-s-2 border-border ps-8">
         {site.experience.map((job) => (
           <li key={job.id} className="relative">

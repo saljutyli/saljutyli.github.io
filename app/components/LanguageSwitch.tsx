@@ -1,14 +1,16 @@
 import { Link, useLocation } from 'react-router'
 import { LOCALE_STORAGE_KEY, otherLocale, type Locale } from '../i18n/config'
 import type { Messages } from '../i18n/messages'
+import { switchLocalePath } from '../i18n/pages'
 
+/** Opens the same page in the other language. */
 export function LanguageSwitch({ locale, t }: { locale: Locale; t: Messages }) {
-  const { hash } = useLocation()
+  const { pathname, hash } = useLocation()
   const target = otherLocale(locale)
 
   return (
     <Link
-      to={`/${target}/${hash}`}
+      to={switchLocalePath(pathname, hash, target)}
       lang={target}
       hrefLang={target}
       aria-label={t.switchLanguageLabel}

@@ -31,6 +31,7 @@ describe('site content', () => {
       site.profile.avatar,
       ...LOCALES.map((l) => site.profile.cv[l]),
       ...site.projects.flatMap((p) => (p.image ? [p.image] : [])),
+      ...site.certificates.flatMap((c) => [c.image, c.thumb].filter((x): x is string => Boolean(x))),
       ...site.skills.flatMap((g) => (g.kind === 'tech' ? g.items.map((s) => `icons/tech/${s.icon}`) : [])),
     ]
     for (const f of files) expect(existsSync(publicFile(f)), f).toBe(true)

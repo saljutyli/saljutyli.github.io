@@ -141,7 +141,7 @@ export const site: SiteContent = {
         en: 'An online examination system that makes running tests simple and easy. I contributed to its development, managed the project, tracked its phases and coordinated development tasks.',
       },
       tags: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
-      image: 'images/projects/quizmaster.webp',
+      image: 'images/projects/quizmaster.svg',
     },
     {
       id: 'portfolio',
@@ -152,7 +152,7 @@ export const site: SiteContent = {
         en: 'This website: Arabic and English, dark and light themes, deployed automatically to GitHub Pages on every update.',
       },
       tags: ['React', 'TypeScript', 'Tailwind CSS', 'GitHub Actions'],
-      image: 'images/projects/portfolio.webp',
+      image: 'images/projects/portfolio.svg',
       liveUrl: 'https://saljutyli.github.io/',
       repoUrl: 'https://github.com/saljutyli/saljutyli.github.io',
     },
@@ -249,6 +249,8 @@ export const site: SiteContent = {
   certificates: [
     {
       id: 'doroob-cybersecurity',
+      image: 'images/certificates/doroob-cybersecurity.webp',
+      thumb: 'images/certificates/doroob-cybersecurity-thumb.webp',
       title: { ar: 'الأمن السيبراني', en: 'Cybersecurity' },
       issuer: { ar: 'منصة دروب · هدف', en: 'Doroob · HRDF' },
       date: { ar: 'مايو 2026', en: 'May 2026' },
@@ -257,6 +259,8 @@ export const site: SiteContent = {
     },
     {
       id: 'imt-cybersecurity-specialist',
+      image: 'images/certificates/imt-cybersecurity-specialist.webp',
+      thumb: 'images/certificates/imt-cybersecurity-specialist-thumb.webp',
       title: { ar: 'مختص الأمن السيبراني', en: 'Cybersecurity Specialist' },
       issuer: { ar: 'مركز التحفيز الدولي للتدريب', en: 'International Motivation Training Center' },
       date: { ar: 'مارس 2025', en: 'March 2025' },
@@ -265,6 +269,8 @@ export const site: SiteContent = {
     },
     {
       id: 'doroob-it-project-management',
+      image: 'images/certificates/doroob-it-project-management.webp',
+      thumb: 'images/certificates/doroob-it-project-management-thumb.webp',
       title: { ar: 'إدارة مشاريع تقنية المعلومات', en: 'IT Project Management' },
       issuer: { ar: 'منصة دروب · هدف', en: 'Doroob · HRDF' },
       date: { ar: 'نوفمبر 2025', en: 'November 2025' },
@@ -273,6 +279,8 @@ export const site: SiteContent = {
     },
     {
       id: 'doroob-pmp-intro',
+      image: 'images/certificates/doroob-pmp-intro.webp',
+      thumb: 'images/certificates/doroob-pmp-intro-thumb.webp',
       title: { ar: 'مقدمة في إدارة المشاريع (PMP)', en: 'Introduction to Project Management (PMP)' },
       issuer: { ar: 'منصة دروب · هدف', en: 'Doroob · HRDF' },
       date: { ar: 'نوفمبر 2025', en: 'November 2025' },
@@ -281,6 +289,8 @@ export const site: SiteContent = {
     },
     {
       id: 'imt-office-computer-skills',
+      image: 'images/certificates/imt-office-computer-skills.webp',
+      thumb: 'images/certificates/imt-office-computer-skills-thumb.webp',
       title: {
         ar: 'مهارات استخدام الحاسب في الأعمال المكتبية والإدارية',
         en: 'Computer Skills for Office and Administrative Work',
@@ -292,6 +302,8 @@ export const site: SiteContent = {
     },
     {
       id: 'doroob-startup-marketing',
+      image: 'images/certificates/doroob-startup-marketing.webp',
+      thumb: 'images/certificates/doroob-startup-marketing-thumb.webp',
       title: { ar: 'التسويق للمشاريع الناشئة', en: 'Marketing for Startups' },
       issuer: { ar: 'منصة دروب · منشآت', en: "Doroob · Monsha'at" },
       date: { ar: 'نوفمبر 2025', en: 'November 2025' },
@@ -300,6 +312,8 @@ export const site: SiteContent = {
     },
     {
       id: 'doroob-pricing',
+      image: 'images/certificates/doroob-pricing.webp',
+      thumb: 'images/certificates/doroob-pricing-thumb.webp',
       title: { ar: 'تسعير منتجات المشاريع الصغيرة', en: 'Pricing Products for Small Businesses' },
       issuer: { ar: 'منصة دروب · هدف', en: 'Doroob · HRDF' },
       date: { ar: 'نوفمبر 2025', en: 'November 2025' },
@@ -308,6 +322,8 @@ export const site: SiteContent = {
     },
     {
       id: 'imt-english',
+      image: 'images/certificates/imt-english.webp',
+      thumb: 'images/certificates/imt-english-thumb.webp',
       title: {
         ar: 'كيف تتعلم اللغة الإنجليزية (طرق ومهارات)',
         en: 'How to Learn English: Methods and Skills',

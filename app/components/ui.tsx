@@ -1,28 +1,37 @@
 import type { ReactNode } from 'react'
 
-/** A page section with an anchor id and a title, offset for the sticky header. */
+/**
+ * A block with a title. On its own page (asPage) the title is the page's h1;
+ * on the home page it is an h2.
+ */
 export function Section({
   id,
   title,
   subtitle,
   children,
   className = '',
+  asPage = false,
 }: {
   id: string
   title: string
   subtitle?: string
   children: ReactNode
   className?: string
+  asPage?: boolean
 }) {
   const headingId = `${id}-title`
+  const Heading = asPage ? 'h1' : 'h2'
   return (
-    <section id={id} aria-labelledby={headingId} className={`scroll-mt-20 py-16 sm:py-20 ${className}`}>
+    <section id={id} aria-labelledby={headingId} className={`scroll-mt-20 py-14 sm:py-20 ${className}`}>
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-10">
-          <h2 id={headingId} className="flex items-center gap-3 text-2xl font-bold sm:text-3xl">
+          <Heading
+            id={headingId}
+            className={`flex items-center gap-3 font-bold ${asPage ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'}`}
+          >
             {title}
             <span aria-hidden="true" className="h-1 w-10 rounded-full bg-accent" />
-          </h2>
+          </Heading>
           {subtitle ? <p className="mt-2 text-muted">{subtitle}</p> : null}
         </div>
         {children}

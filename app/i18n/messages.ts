@@ -20,6 +20,7 @@ const en = {
   menu: 'Menu',
   closeMenu: 'Close menu',
   downloadCv: 'Download CV',
+  cv: { choose: 'Choose the CV language', ar: 'Arabic CV', en: 'English CV', pdf: 'PDF' },
   switchLanguage: 'العربية',
   switchLanguageLabel: 'Switch to Arabic',
   themeToDark: 'Switch to dark mode',
@@ -29,6 +30,19 @@ const en = {
     viewProjects: 'View my projects',
     contactMe: 'Contact me',
     avatarAlt: 'Cartoon character of Sulaiman waving',
+  },
+  home: {
+    exploreTitle: 'Explore',
+    exploreSubtitle: 'Each part of my profile has its own page',
+    open: 'Open',
+    cards: {
+      about: 'Who I am, my education and languages',
+      skills: 'Languages, tools and technologies I use',
+      projects: 'Websites and apps I built',
+      experience: 'Where I worked and trained',
+      certificates: 'Training courses with their certificates',
+      contact: 'Send me a message or reach me directly',
+    },
   },
   about: {
     title: 'About me',
@@ -45,13 +59,19 @@ const en = {
     live: 'Live demo',
     code: 'Source code',
     soon: 'Live link coming soon',
-    imageAlt: 'Screenshot of',
+    imageAlt: 'Cover image for',
   },
   experience: { title: 'Experience', subtitle: 'Work and training' },
   certificates: {
     title: 'Certificates',
     subtitle: 'Training courses I completed',
     hours: (n: number) => (n === 1 ? '1 training hour' : `${n} training hours`),
+    zoom: 'Enlarge certificate',
+    close: 'Close',
+    previous: 'Previous certificate',
+    next: 'Next certificate',
+    imageAlt: 'Certificate:',
+    privacyNote: 'The national ID number is hidden on every certificate for privacy.',
   },
   contact: {
     title: 'Contact me',
@@ -95,6 +115,7 @@ const ar: Messages = {
   menu: 'القائمة',
   closeMenu: 'إغلاق القائمة',
   downloadCv: 'تحميل السيرة الذاتية',
+  cv: { choose: 'اختر لغة السيرة الذاتية', ar: 'السيرة بالعربي', en: 'السيرة بالإنجليزي', pdf: 'PDF' },
   switchLanguage: 'English',
   switchLanguageLabel: 'التبديل إلى الإنجليزية',
   themeToDark: 'التبديل إلى الوضع الداكن',
@@ -104,6 +125,19 @@ const ar: Messages = {
     viewProjects: 'استعرض مشاريعي',
     contactMe: 'تواصل معي',
     avatarAlt: 'شخصية كرتونية لسليمان تلوّح بيدها',
+  },
+  home: {
+    exploreTitle: 'تصفّح الموقع',
+    exploreSubtitle: 'كل جزء من ملفي له صفحة خاصة',
+    open: 'افتح',
+    cards: {
+      about: 'من أنا، وتعليمي واللغات',
+      skills: 'اللغات والأدوات والتقنيات اللي أستخدمها',
+      projects: 'مواقع وتطبيقات بنيتها',
+      experience: 'أماكن عملي وتدريبي',
+      certificates: 'الدورات التدريبية مع شهاداتها',
+      contact: 'أرسل لي رسالة أو تواصل معي مباشرة',
+    },
   },
   about: {
     title: 'نبذة عني',
@@ -120,7 +154,7 @@ const ar: Messages = {
     live: 'عرض المشروع',
     code: 'الكود',
     soon: 'رابط المشروع قريبًا',
-    imageAlt: 'لقطة شاشة من',
+    imageAlt: 'صورة تعبيرية لمشروع',
   },
   experience: { title: 'الخبرات', subtitle: 'العمل والتدريب' },
   certificates: {
@@ -134,6 +168,12 @@ const ar: Messages = {
           : n <= 10
             ? `${n} ساعات تدريبية`
             : `${n} ساعة تدريبية`,
+    zoom: 'تكبير الشهادة',
+    close: 'إغلاق',
+    previous: 'الشهادة السابقة',
+    next: 'الشهادة التالية',
+    imageAlt: 'شهادة:',
+    privacyNote: 'رقم الهوية مخفي في كل الشهادات للخصوصية.',
   },
   contact: {
     title: 'تواصل معي',

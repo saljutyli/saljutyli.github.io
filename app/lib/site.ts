@@ -13,3 +13,8 @@ export function absoluteUrl(path: string): string {
   if (SITE_URL) return `${SITE_URL}/${clean}`
   return `${BASE_PATH}${clean}`
 }
+
+/** URL of a file in public/ (images, icons, CV files), respecting the base path. */
+export function assetUrl(path: string): string {
+  return `${BASE_PATH}${path.replace(/^\/+/, '')}`
+}

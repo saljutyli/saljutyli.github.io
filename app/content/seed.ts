@@ -158,6 +158,19 @@ export const seed: SiteContent = {
       liveUrl: 'https://saljutyli.github.io/',
       repoUrl: 'https://github.com/saljutyli/saljutyli.github.io',
     },
+    {
+      id: 'mycv',
+      title: { ar: 'صفحتي الشخصية', en: 'My Personal Page' },
+      subtitle: { ar: 'أول موقع شخصي سويته', en: 'My first personal website' },
+      summary: {
+        ar: 'أول صفحة شخصية بنيتها في الكلية التقنية: نبذة عني، ومهاراتي ودوراتي، ونموذج تواصل يفتح برنامج الإيميل والرسالة جاهزة.',
+        en: 'The first personal page I built at the Technical College: about me, my skills and courses, and a contact form that opens the email app with the message ready.',
+      },
+      tags: ['HTML', 'CSS', 'JavaScript'],
+      image: 'images/projects/mycv.svg',
+      liveUrl: 'https://saljutyli.github.io/my-cv/',
+      repoUrl: 'https://github.com/saljutyli/my-cv',
+    },
   ],
 
   experience: [

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>My Personal Page: first personal website</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a160b"/>
+      <stop offset="0.55" stop-color="#5c2d0f"/>
+      <stop offset="1" stop-color="#a0522d"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b4513"/>
+      <stop offset="1" stop-color="#b5652b"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#cd853f"/>
+    </linearGradient>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#ffffff" opacity="0.1"/>
+    </pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="28" stdDeviation="30" flood-color="#140a04" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#dots)"/>
+  <circle cx="1320" cy="180" r="220" fill="#fcd34d" opacity="0.18" filter="url(#blur)"/>
+  <circle cx="240" cy="860" r="260" fill="#f59e0b" opacity="0.16" filter="url(#blur)"/>
+
+  <!-- Browser window -->
+  <g filter="url(#shadow)">
+    <rect x="270" y="130" width="1060" height="740" rx="28" fill="#f4f1ee"/>
+    <path d="M270 158a28 28 0 0 1 28-28h1004a28 28 0 0 1 28 28v34H270z" fill="#e7ddd3"/>
+    <circle cx="312" cy="162" r="9" fill="#f87171"/>
+    <circle cx="342" cy="162" r="9" fill="#fbbf24"/>
+    <circle cx="372" cy="162" r="9" fill="#4ade80"/>
+    <rect x="430" y="150" width="520" height="24" rx="12" fill="#f7f2ec"/>
+  </g>
+
+  <!-- Page header and nav -->
+  <rect x="270" y="192" width="1060" height="96" fill="url(#bar)"/>
+  <rect x="270" y="284" width="1060" height="6" fill="#cd853f"/>
+  <text x="800" y="254" text-anchor="middle" font-size="40" font-weight="700" fill="#ffffff">My Personal Page</text>
+  <rect x="270" y="290" width="1060" height="58" fill="#f1e0c6"/>
+  <text x="630" y="327" text-anchor="middle" font-size="20" font-weight="700" fill="#8b4513">About Me</text>
+  <text x="800" y="327" text-anchor="middle" font-size="20" font-weight="700" fill="#8b4513">Skills &amp; Courses</text>
+  <text x="970" y="327" text-anchor="middle" font-size="20" font-weight="700" fill="#8b4513">Contact</text>
+
+  <!-- Profile -->
+  <circle cx="800" cy="452" r="74" fill="url(#ring)"/>
+  <circle cx="800" cy="452" r="64" fill="#fff8f2"/>
+  <circle cx="800" cy="432" r="24" fill="#c9a27e"/>
+  <path d="M752 498c8-30 28-44 48-44s40 14 48 44" fill="#c9a27e"/>
+
+  <!-- About lines -->
+  <rect x="560" y="556" width="480" height="14" rx="7" fill="#d9c3ad"/>
+  <rect x="610" y="584" width="380" height="14" rx="7" fill="#e6d6c6"/>
+
+  <!-- Buttons -->
+  <rect x="616" y="620" width="112" height="38" rx="9" fill="#8b4513"/>
+  <rect x="744" y="620" width="112" height="38" rx="9" fill="#8b4513"/>
+  <rect x="872" y="620" width="112" height="38" rx="9" fill="#8b4513"/>
+  <text x="672" y="645" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Date</text>
+  <text x="800" y="645" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Info</text>
+  <text x="928" y="645" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Welcome</text>
+
+  <!-- Skill cards -->
+  <g font-size="19" font-weight="600" fill="#5c2d0f" text-anchor="middle">
+    <rect x="340" y="700" width="210" height="64" rx="12" fill="#fff8f2" stroke="#e2c4a2" stroke-width="2"/>
+    <text x="445" y="739">Fast Learner</text>
+    <rect x="570" y="700" width="210" height="64" rx="12" fill="#fff8f2" stroke="#e2c4a2" stroke-width="2"/>
+    <text x="675" y="739">Adaptability</text>
+    <rect x="800" y="700" width="230" height="64" rx="12" fill="#fff8f2" stroke="#e2c4a2" stroke-width="2"/>
+    <text x="915" y="739">Communication</text>
+    <rect x="1050" y="700" width="210" height="64" rx="12" fill="#fff8f2" stroke="#e2c4a2" stroke-width="2"/>
+    <text x="1155" y="739">Computers</text>
+  </g>
+
+  <!-- Footer strip -->
+  <path d="M270 800h1060v42a28 28 0 0 1-28 28H298a28 28 0 0 1-28-28z" fill="#f3e7d4"/>
+  <circle cx="760" cy="835" r="13" fill="#8b4513" opacity="0.8"/>
+  <circle cx="800" cy="835" r="13" fill="#8b4513" opacity="0.8"/>
+  <circle cx="840" cy="835" r="13" fill="#8b4513" opacity="0.8"/>
+
+  <!-- Tag -->
+  <g transform="translate(1180 92)">
+    <rect width="260" height="64" rx="32" fill="#fcd34d"/>
+    <text x="130" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#5c2d0f">HTML · CSS · JS</text>
+  </g>
+</svg>

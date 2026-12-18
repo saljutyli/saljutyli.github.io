@@ -142,6 +142,8 @@ export const seed: SiteContent = {
       },
       tags: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
       image: 'images/projects/quizmaster.svg',
+      liveUrl: 'https://saljutyli.github.io/quiz-master/',
+      repoUrl: 'https://github.com/saljutyli/quiz-master',
     },
     {
       id: 'portfolio',

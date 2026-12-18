@@ -6,12 +6,30 @@ hosted on GitHub Pages and managed from an admin dashboard.
 موقع شخصي (Portfolio) باللغتين العربية والإنجليزية، بالوضع الداكن والفاتح،
 مستضاف على GitHub Pages، ويُدار محتواه من لوحة تحكم بدون تعديل الكود.
 
-> Status: foundation. The full design, Supabase content and the dashboard are being built.
+**Live site:** <https://saljutyli.github.io/>
+
+## Screenshots
+
+![Home page in English](docs/screenshots/home-en.png)
+
+| Home (Arabic)                                        | Projects (Arabic)                                            |
+| ---------------------------------------------------- | ------------------------------------------------------------ |
+| ![Home page in Arabic](docs/screenshots/home-ar.png) | ![Projects page in Arabic](docs/screenshots/projects-ar.png) |
+
+## Features
+
+- Arabic and English pages, with right-to-left layout for Arabic
+- Dark and light themes
+- Sections for about me, skills, projects, experience, certificates and contact
+- Pages are pre-rendered, so they load fast and search engines can read them
+- Admin dashboard with two-step sign-in: edit any text, upload images and CVs,
+  preview, publish, and go back to an older version
+- Publishing from the dashboard rebuilds and redeploys the site automatically
 
 ## Tech
 
 React 19 · TypeScript · React Router 7 (pre-rendered) · Vite · Tailwind CSS 4 ·
-Supabase (planned) · GitHub Pages · Vitest
+Supabase · GitHub Pages · Vitest
 
 ## Run locally
 

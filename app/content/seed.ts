@@ -16,8 +16,8 @@ export const seed: SiteContent = {
     },
     about: [
       {
-        ar: 'أنا سليمان الجطيلي من القصيم. حصلت على دبلوم البرمجة وتطوير الويب من الكلية التقنية بمعدل 4.20، وأدرس حاليًا الأمن السيبراني.',
-        en: 'I am Sulaiman Al-Jutayli from Al-Qassim. I earned a diploma in Programming and Web Development from the Technical College with a 4.20 GPA, and I am currently studying cybersecurity.',
+        ar: 'أنا سليمان الجطيلي. حصلت على دبلوم البرمجة وتطوير الويب من الكلية التقنية بمعدل 4.20، وأدرس حاليًا الأمن السيبراني.',
+        en: 'I am Sulaiman Al-Jutayli. I earned a diploma in Programming and Web Development from the Technical College with a 4.20 GPA, and I am currently studying cybersecurity.',
       },
       {
         ar: 'تدربت أربعة أشهر في تقنية المعلومات بمستشفى الملك فهد التخصصي في بريدة، وعملت فيها على الدعم الفني وصيانة أجهزة الحاسب وتثبيت البرامج وحل مشكلات الشبكات. وعندي خبرة عملية في خدمة العملاء والمبيعات.',
@@ -28,7 +28,7 @@ export const seed: SiteContent = {
         en: 'I am looking for opportunities in IT, technical support, programming, web development and cybersecurity.',
       },
     ],
-    location: { ar: 'القصيم، المملكة العربية السعودية', en: 'Al-Qassim, Saudi Arabia' },
+    location: { ar: 'المملكة العربية السعودية', en: 'Saudi Arabia' },
     email: 'saljutyli@gmail.com',
     phone: '+966549347311',
     phoneDisplay: '+966 54 934 7311',

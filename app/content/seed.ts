@@ -32,7 +32,7 @@ export const seed: SiteContent = {
     email: 'saljutyli@gmail.com',
     phone: '+966549347311',
     phoneDisplay: '+966 54 934 7311',
-    avatar: 'images/avatar.svg',
+    avatar: 'images/avatar.webp',
     cv: {
       ar: 'cv/Sulaiman-Al-Jutayli-CV-ar.pdf',
       en: 'cv/Sulaiman-Al-Jutayli-CV-en.pdf',

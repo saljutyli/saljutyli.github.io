@@ -120,7 +120,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
           </ul>
         </div>
 
-        {/* Avatar inside two rings of tech logos. The drawing is not mirrored in Arabic, so the badges use fixed sides. */}
+        {/* Round avatar with two rings of tech logos; the inner logos sit on its edge. It is not mirrored in Arabic, so the badges use fixed sides. */}
         <div className="relative mx-auto w-full max-w-sm sm:max-w-md">
           <div className="relative aspect-square">
             <div
@@ -131,21 +131,17 @@ export function Hero({ locale, t }: { locale: Locale; t: Messages }) {
               aria-hidden="true"
               className="absolute inset-[4%] rounded-full border border-dashed border-accent/40"
             />
-            <div
-              aria-hidden="true"
-              className="absolute inset-[19%] rounded-full border-2 border-accent/60 shadow-[0_0_40px_rgb(59_130_246/0.35)]"
+            {/* Cropped to a circle, so any picture uploaded from the dashboard fits. */}
+            <img
+              src={assetUrl(profile.avatar)}
+              alt={t.hero.avatarAlt}
+              width={800}
+              height={800}
+              className="absolute inset-[19%] size-[62%] rounded-full object-cover object-top shadow-[0_0_40px_rgb(59_130_246/0.35)]"
             />
 
             <LogoRing skills={outer} radius={46} duration="70s" />
             <LogoRing skills={inner} radius={31} duration="50s" reverse />
-
-            <img
-              src={assetUrl(profile.avatar)}
-              alt={t.hero.avatarAlt}
-              width={320}
-              height={440}
-              className="absolute top-1/2 left-1/2 z-10 h-[58%] w-auto -translate-x-1/2 -translate-y-1/2 drop-shadow-xl"
-            />
 
             <div className="absolute top-0 left-0 z-20 flex items-center gap-3 rounded-2xl border border-border bg-surface/90 px-3 py-2 shadow-xl backdrop-blur sm:px-4 sm:py-3">
               <span className="text-2xl font-bold text-accent">{gpa?.value}</span>

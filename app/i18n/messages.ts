@@ -29,7 +29,7 @@ const en = {
     greeting: "Hi, I'm",
     viewProjects: 'View my projects',
     contactMe: 'Contact me',
-    avatarAlt: 'Cartoon character of Sulaiman waving',
+    avatarAlt: "Sulaiman's avatar: a hooded programmer with glowing blue eyes",
   },
   home: {
     exploreTitle: 'Explore',
@@ -124,7 +124,7 @@ const ar: Messages = {
     greeting: 'مرحبًا، أنا',
     viewProjects: 'استعرض مشاريعي',
     contactMe: 'تواصل معي',
-    avatarAlt: 'شخصية كرتونية لسليمان تلوّح بيدها',
+    avatarAlt: 'شخصية سليمان التقنية: مبرمج بقبعة هودي وعيون زرقاء مضيئة',
   },
   home: {
     exploreTitle: 'تصفّح الموقع',
